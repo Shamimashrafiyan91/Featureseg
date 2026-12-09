@@ -7,7 +7,7 @@ Per dataset (--run) it writes into <out>/<name>/:
   box_values.csv               number of genes and median log2 enrichment per box
 
 Example:
-  python plot_atac_validation_06.py --run "T cell 1 ENCFF669HDJ=atac_Tcell1_thr0.7" \
+  python plot_atac_validation_06b.py --run "T cell 1 ENCFF669HDJ=atac_Tcell1_thr0.7" \
       --run "T cell 2 ENCFF023VCN=atac_Tcell2_thr0.7" --run "B cell ENCFF564ICK=atac_Bcell_thr0.7" \
       --genes genes_high_intermediate.txt --out atac_plots
 """
