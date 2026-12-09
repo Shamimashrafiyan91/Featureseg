@@ -81,7 +81,7 @@ featureseg summarize --results results
 
 ## Example data
 
-`example_data/` contains a real example: the Integrated Gradients matrix of one gene
+`Example_data/` contains a real example: the Integrated Gradients matrix of one gene
 (ENSG00000170846, chr4) for 100 IHEC samples (10 from each of the 10 cell types with the
 most samples), the binned H3K27ac signal of the same samples, and their cell types.
 
@@ -95,15 +95,15 @@ most samples), the binned H3K27ac signal of the same samples, and their cell typ
 Fit all 12 models (about 30 minutes on one CPU core):
 
 ```bash
-featureseg fit --input-dir example_data --gene-list example_data/genes.txt \
+featureseg fit --input-dir Example_data --gene-list Example_data/genes.txt \
     --pattern "{gene}_full_explainability_R.csv.gz" --out example_results
 ```
 
 Consensus regions of the colon samples with the Laplace 4-state model (per-sample z-score):
 
 ```bash
-grep ",colon" example_data/example_metadata.csv | cut -d, -f1 > colon_samples.txt
-featureseg consensus --input example_data/ENSG00000170846_full_explainability_R.csv.gz \
+grep ",colon" Example_data/example_metadata.csv | cut -d, -f1 > colon_samples.txt
+featureseg consensus --input Example_data/ENSG00000170846_full_explainability_R.csv.gz \
     --model-dir example_results/ENSG00000170846/laplace_zscore_4state \
     --samples colon_samples.txt --out ENSG00000170846_colon_regions.bed
 ```
