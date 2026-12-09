@@ -4,13 +4,13 @@
 1. Regions: runs of the top state (active for K=2, high_active for K=3/4) in the
    cleaned labels of the K562 sample.
 2. Region score: sum |IG| of K562 inside the region / sum |IG| over the whole
-   gene window (APOG-style per-gene normalisation).
+   gene window (per-gene normalisation).
 3. Elements of the same gene are intersected with the regions (bedtools,
    >= 1 bp overlap); scores of all regions overlapping an element are summed.
 4. Only elements scored by every curve are kept (identical element set).
 5. Baselines on the same elements: |IG| and H3K27ac of K562, summed over the
    bins overlapping the element / sum over the window.
-6. Precision-recall over 10,001 thresholds, AUPRC by the trapezoidal rule.
+6. Precision-recall over 10,001 thresholds.
 
 Ground truth: tab-separated, columns '#chr', 'start', 'end', 'Ensembl ID',
 'effect', 'p-adj', 'Significant', 'Screen' (e.g. JointValidatedInteractions_hg38_500kb.txt).
@@ -20,18 +20,13 @@ Output (in --out, file names end with --name):
   combined_validation_table_<name>.tsv        one row per element, all scores
   auprc_summary_<name>.csv
   pr_curve_data_<name>.json
-  pr_curve_all<name>.pdf                      all HMM models
-  pr_curve_with_signals<name>.pdf             all HMM models + |IG| + H3K27ac
-  pr_curve_zscore<name>.pdf                   per-sample z-score models
-  pr_curve_global<name>.pdf                   global robust scaling models
-  pr_curve_4state_only<name>.pdf              four-state models
   pr_curve_with_signals_zscore<name>.pdf      per-sample z-score models + |IG| + H3K27ac
   pr_curve_with_signals_global<name>.pdf      global robust scaling models + |IG| + H3K27ac
 All curves use the same element set: elements scored by every model given in
 --models (and by the signals).
 
 Example (all 12 models and both signals):
-  python 05_crispri_validation.py --results hmm_results --ig-dir cnn_results --activity-dir binned_activity \
+  python crispri_validation_05.py --results hmm_results --ig-dir cnn_results --activity-dir binned_activity \
       --ground-truth JointValidatedInteractions_hg38_500kb.txt --genes genes_high_intermediate.txt \
       --name _1462 --out crispri
 """
