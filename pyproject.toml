@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "featureseg"
+version = "0.1.0"
+description = "Segmentation of feature-attribution profiles with hidden Markov models"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy", "pandas", "scipy", "scikit-learn", "hmmlearn>=0.3"]
+
+[project.scripts]
+featureseg = "featureseg.cli:main"
+
+[tool.setuptools]
+packages = ["featureseg"]

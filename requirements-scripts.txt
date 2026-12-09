@@ -1,0 +1,9 @@
+# Analysis scripts in scripts/ (Python 3.12.13), in addition to requirements.txt
+-r requirements.txt
+matplotlib==3.10.8
+torch==2.11.0
+captum==0.8.0
+pybedtools==0.12.1
+pyBigWig==0.3.26
+# external program for 05_crispri_validation.py: bedtools v2.31.1
+# torch was used as 2.11.0+cu130 (CUDA 13.0) on GPU
