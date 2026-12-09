@@ -25,7 +25,7 @@ Output:
   <out>/<gene>/<gene>_summary.json
 
 Example:
-  python 01_train_cnn.py --genes genes.txt --activity-dir binned_activity/ \
+  python train_cnn_01.py --genes genes.txt --activity-dir binned_activity/ \
       --train-ids partition0_train.csv --test-ids partition0_test.csv --out cnn_results
 """
 import argparse
