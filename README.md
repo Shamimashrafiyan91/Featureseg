@@ -19,7 +19,7 @@ pip install .
 ```
 
 Requires Python ≥ 3.9, numpy, pandas, scipy, scikit-learn and hmmlearn ≥ 0.3.
-The versions used in the paper (Python 3.12.13) are listed in `requirements.txt`;
+The used versions (Python 3.12.13) are listed in `requirements.txt`;
 to install exactly these:
 
 ```bash
