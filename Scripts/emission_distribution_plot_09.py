@@ -28,7 +28,7 @@ Output (in --out):
   failed_genes.csv           genes that could not be processed
 
 Example:
-  python 09_emission_distribution.py --results hmm_results --ig-dir cnn_results \
+  python emission_distribution_plot_09.py --results hmm_results --ig-dir cnn_results \
       --genes genes_high_intermediate.txt --n-states 4 --out emission_4state --n-workers 16
   # redraw only (e.g. with another example gene), from the saved table:
   python 09_emission_distribution.py ... --out emission_4state --replot --example-gene ENSG00000119535
