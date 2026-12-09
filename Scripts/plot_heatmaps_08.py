@@ -7,12 +7,6 @@ Samples are ordered by hierarchical clustering of their label patterns
 (Hamming distance, average linkage); the dendrogram and a cell-type strip are
 drawn on the left. Cell types are only used for colouring, not for clustering.
 
-Cell-type test (written next to each heatmap): per sample the % of bins in the
-top state (active for 2 states, high_active for 3 and 4 states). Each cell type
-(with >= --min-n samples) is compared with all other shown samples by a
-one-sided Mann-Whitney U test (higher than the rest), with Benjamini-Hochberg
-FDR across cell types; a Kruskal-Wallis test compares all cell types.
-
 Models are given as short codes (G2, G3, G4 = Gaussian, L2, L3, L4 = Laplace)
 together with --scalings, or as full folder names (e.g. laplace_zscore_4state).
 Genes are given as Ensembl IDs, or as symbols together with --gene-names.
@@ -24,7 +18,7 @@ Output (in --out/<gene>[_<symbol>]/, file names end with --suffix):
   <model>_celltype_test.pdf     % top state per cell type, red = higher than the rest at FDR < 0.05
 
 Example:
-  python 08_plot_heatmaps.py --results hmm_results --metadata sample_metadata.csv \
+  python plot_heatmaps_08.py --results hmm_results --metadata sample_metadata.csv \
       --genes CD3D KLC4 --gene-names gene_names.csv --models G4 L4 --scalings zscore global_robust --out heatmaps
 """
 import argparse
