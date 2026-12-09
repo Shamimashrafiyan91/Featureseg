@@ -13,7 +13,7 @@ gene-specific CNNs that predict expression from binned H3K27ac signal
 ## Installation
 
 ```bash
-git clone https://github.com/SchulzLab/FeatureSeg.git
+git clone https://github.com/Shamimashrafiyan91/FeatureSeg.git
 cd FeatureSeg
 pip install .
 ```
