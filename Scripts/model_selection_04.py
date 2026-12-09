@@ -10,7 +10,7 @@ Output (in --out):
   pairwise_bic_heatmap.pdf        the pairwise table as heatmaps, one per scaling
 
 Example:
-  python 04_model_selection.py --results hmm_results --genes genes_high_intermediate.txt --out model_selection
+  python model_selection_04.py --results hmm_results --genes genes_high_intermediate.txt --out model_selection
 """
 import argparse
 from pathlib import Path
