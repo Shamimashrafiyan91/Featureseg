@@ -143,7 +143,7 @@ The BED name column is the state, the score column is the mean posterior × 1000
 | Scaling `global_robust` | whole matrix: \|(a − median) / (1.4826 · MAD)\| |
 | Emissions | Gaussian (`hmmlearn.GaussianHMM`, diagonal) or Laplace (`featureseg.laplace_hmm.LaplaceHMM`) |
 | Initialisation | k-means (K clusters, 10 inits): mean/variance (Gaussian), median/mean absolute deviation (Laplace); sticky start and transition probabilities |
-| Fitting | Baum–Welch, ≤ 1,000 iterations; tolerance 1e-2 (Gaussian) / 1e-3 (Laplace); Gaussian: one fit; Laplace: three fits (seeds 42, 43, 44), best log-likelihood kept |
+| Fitting | Baum–Welch, ≤ 1,000 iterations; tolerance 1e-2 (Gaussian) / 1e-3 (Laplace) |
 | Width regularisation | additive prior c = 0.01 for both emissions (`--scale-prior`), no hard floor (`--min-scale 0`) |
 | Decoding | Viterbi per sample |
 | Cleanup | fill gaps ≤ 5 bins (`--gap`), remove stretches < 3 bins (`--min-len`); hierarchical for K = 3, 4 |
