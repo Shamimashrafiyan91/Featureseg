@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
 """Genome tracks of one or more genes: H3K27ac, IG and the 2-, 3- and 4-state segmentations.
 
-One PDF per gene and emission (Gaussian, Laplace) with the 2-, 3- and 4-state
-models of that emission; one page per scaling (z-score, then global robust).
-With --target-celltype, each scaling gets three pages: the target cell type,
-all other samples, and a comparison page.
-
 Rows of a group page (over the samples of that page):
   1  H3K27ac          mean raw signal per bin
   2  IG value         mean scaled IG value per bin (exactly the HMM input)
@@ -30,7 +25,7 @@ Genes are given as Ensembl IDs, or as symbols together with --gene-names.
 Output: <out>/<gene>[_<symbol>]_<emission>_tracks<suffix>.pdf
 
 Example:
-  python 07_plot_tracks.py --genes CD3D --gene-names gene_names.csv --results hmm_results --ig-dir cnn_results \
+  python plot_tracks_07.py --genes CD3D --gene-names gene_names.csv --results hmm_results --ig-dir cnn_results \
       --activity-dir binned_activity --metadata sample_metadata.csv --target-celltype "T cell" --out tracks
 """
 import argparse
