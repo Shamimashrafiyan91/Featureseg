@@ -31,7 +31,7 @@ Example:
   python emission_distribution_plot_09.py --results hmm_results --ig-dir cnn_results \
       --genes genes_high_intermediate.txt --n-states 4 --out emission_4state --n-workers 16
   # redraw only (e.g. with another example gene), from the saved table:
-  python 09_emission_distribution.py ... --out emission_4state --replot --example-gene ENSG00000119535
+  python emission_distribution_plot_09.py ... --out emission_4state --replot --example-gene ENSG00000119535
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
