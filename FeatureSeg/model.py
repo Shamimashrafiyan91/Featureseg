@@ -5,7 +5,7 @@ States are ordered by their fitted centre (mean / location) and named
     K=3: background, low_active, high_active
     K=4: background_1, background_2, low_active, high_active
 
-Fitting (identical to the analyses in the paper)
+Fitting:
   * k-means (K clusters, n_init=10) on all values gives the initial centres and
     widths (Gaussian: cluster mean and variance, floored at 1e-6; Laplace:
     cluster median and (c + sum|x - median|) / n, floored at ``min_scale``)
@@ -13,9 +13,7 @@ Fitting (identical to the analyses in the paper)
   * Baum-Welch, at most 1000 iterations; all parameters are re-estimated
   * Gaussian: hmmlearn GaussianHMM (diag), default tol 1e-2 and covars_prior 0.01,
     one fit (seed = random_state)
-  * Laplace: LaplaceHMM, tol 1e-3, additive scale prior 0.01, no hard floor,
-    three fits (seeds random_state, random_state+1, random_state+2); the fit with
-    the highest log-likelihood is kept
+  * Laplace: LaplaceHMM, tol 1e-3, additive scale prior 0.01, no hard floor
 """
 import json
 from pathlib import Path
