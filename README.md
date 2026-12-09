@@ -171,7 +171,7 @@ labels = clean(labels, n_states=4)
 
 ```bash
 pip install pytest
-pytest tests
+pytest Tests
 ```
 
 ## Citation
