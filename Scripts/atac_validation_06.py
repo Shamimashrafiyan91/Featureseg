@@ -2,7 +2,7 @@
 """Enrichment of FeatureSeg consensus regions in cell-type-matched ATAC-seq peaks.
 
 For every gene and model, the saved model decodes all samples of one cell type
-(no refitting). The posterior of each state is averaged over these samples and
+The posterior of each state is averaged over these samples and
 three region sets are built (mean posterior >= --threshold, then the 2-state
 gap / minimum-length rule):
     active        2 states: active;  3 and 4 states: high_active (top state)
@@ -14,15 +14,6 @@ Inside the gene's own window (100 bp bins), the bp overlap of each set with the
 ATAC peaks is compared with --n-perm random non-overlapping placements of the
 same regions (same lengths, same window):
     log2_enrichment = log2((overlap bp + 100) / (mean shuffled overlap bp + 100))
-(one bin of pseudocount, so a set without any overlap stays finite).
-
-Further columns per set: n_regions, region_bp, window_frac, window_peak_frac,
-obs_frac and exp_frac (fraction of the set's bp covered by peaks, observed and
-shuffled), enrichment (obs_frac / exp_frac), p_greater and p_less (empirical
-one-sided permutation p-values), region_hit_obs and region_hit_exp (fraction of
-regions with >= 1 bp peak overlap), peak_recall (fraction of the window's peak
-bp covered by the set) and odds_ratio (bins in set vs rest x peak vs no peak,
-+0.5 per cell; an effect size only).
 
 Samples: either --samples (one sample ID per line) or --metadata (CSV with
 columns sample_id and celltype) together with --celltype.
@@ -38,11 +29,11 @@ Output (in --out):
 
 Example (consensus thresholds 0.7, 0.6 and 0.5):
   for t in 0.7 0.6 0.5; do
-    python 06_atac_validation.py --results hmm_results --ig-dir cnn_results --peaks ENCFF669HDJ.bigBed \
+    python atac_validation_06.py --results hmm_results --ig-dir cnn_results --peaks ENCFF669HDJ.bigBed \
         --metadata sample_metadata.csv --celltype "T cell" --genes genes_high_intermediate.txt \
         --threshold $t --out atac_Tcell1_thr$t --n-workers 32
   done
-Plots: 06b_plot_atac_validation.py.
+Plots: plot_atac_validation_06b.py.
 """
 import argparse
 import time
