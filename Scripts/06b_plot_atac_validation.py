@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Box plots of the ATAC enrichment from 06_atac_validation.py, one box per model.
-
-  active      2 states: active;  3 and 4 states: high_active
-  background  2 and 3 states: background;  4 states: background_1
-
-The 12 models are drawn in three blocks (2, 3, 4 states); inside a block:
-Gaussian z-score, Gaussian global, Laplace z-score, Laplace global.
+"""Box plots of the ATAC enrichment from atac_validation_06.py, one box per model.
 
 Per dataset (--run) it writes into <out>/<name>/:
   plot_active_only.png         active regions, one colour per model
@@ -13,7 +7,7 @@ Per dataset (--run) it writes into <out>/<name>/:
   box_values.csv               number of genes and median log2 enrichment per box
 
 Example:
-  python 06b_plot_atac_validation.py --run "T cell 1 ENCFF669HDJ=atac_Tcell1_thr0.7" \
+  python plot_atac_validation_06.py --run "T cell 1 ENCFF669HDJ=atac_Tcell1_thr0.7" \
       --run "T cell 2 ENCFF023VCN=atac_Tcell2_thr0.7" --run "B cell ENCFF564ICK=atac_Bcell_thr0.7" \
       --genes genes_high_intermediate.txt --out atac_plots
 """
