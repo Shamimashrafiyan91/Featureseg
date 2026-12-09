@@ -9,8 +9,7 @@ validation loss (best epoch) is kept, and Integrated Gradients (Captum, all-zero
 
 Input per gene: <activity-dir>/<gene>_w1MB_100bs_BinnedActivity.txt.gz
   whitespace-separated, rows = samples, columns = 10,000 bins followed by the
-  expression column(s). Only 'Expression' is the target; all columns whose
-  name starts with 'Expression' are removed from the features.
+  expression column(s). 
   Features and target are transformed as log2(x + 1).
 
 Training: 80/20 random train/validation split of the training samples (seed
