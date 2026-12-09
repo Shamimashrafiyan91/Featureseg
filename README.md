@@ -176,10 +176,11 @@ aic, bic = model.aic_bic(X, lengths)
 labels, posteriors = model.decode(scale_row(raw.iloc[0].to_numpy(), "zscore", params))
 labels = clean(labels, n_states=4)
 ```
+
 ## Analysis scripts
 
 The scripts in `Scripts/` reproduce the analyses of the paper. Extra packages:
-`pip install -r requirements-scripts.txt`; `crispri_validation_05.py` also needs
+`pip install -r requirements-Scripts.txt`; `crispri_validation_05.py` also needs
 [bedtools](https://bedtools.readthedocs.io). Run any script with `--help` for its options.
 
 | Script | What it does |
@@ -205,3 +206,7 @@ pytest Tests
 
 Ashrafiyan S, Murzhak E, Hecker D, Schulz MH. Feature attribution segmentation with
 hidden Markov models: application to gene expression prediction models (in preparation).
+
+## License
+
+This project is licensed under the MIT License; see [LICENSE](LICENSE).
