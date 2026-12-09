@@ -166,6 +166,23 @@ aic, bic = model.aic_bic(X, lengths)
 labels, posteriors = model.decode(scale_row(raw.iloc[0].to_numpy(), "zscore", params))
 labels = clean(labels, n_states=4)
 ```
+## Analysis scripts
+
+The scripts in `Scripts/` reproduce the analyses of the paper. Extra packages:
+`pip install -r requirements-scripts.txt`; `crispri_validation_05.py` also needs
+[bedtools](https://bedtools.readthedocs.io). Run any script with `--help` for its options.
+
+| Script | What it does |
+|---|---|
+| `train_cnn_01.py` | Trains the gene-specific CNNs (H3K27ac → expression) and computes Integrated Gradients for all samples |
+| `categorize_genes_02.py` | Groups genes by CNN test correlation (high ≥ 0.7, intermediate 0.4–0.7, low ≤ 0.4) |
+| `model_selection_04.py` | Compares the 12 HMMs across genes by AIC/BIC (best-model bars, pairwise BIC heatmap) |
+| `crispri_validation_05.py` | Scores regions in K562 and computes precision–recall / AUPRC against CRISPRi-validated enhancers |
+| `atac_validation_06.py` | Log2 enrichment of cell-type consensus regions in ATAC-seq peaks vs. shuffled regions |
+| `plot_atac_validation_06b.py` | Box plots of the ATAC enrichment per model |
+| `plot_tracks_07.py` | Genome tracks of one gene: H3K27ac, IG and the 2-, 3- and 4-state segmentations |
+| `plot_heatmaps_08.py` | Sample × bin state heatmaps (top 10 cell types) and a cell-type test of high-active bins |
+| `emission_distribution_plot_09.py` | Gaussian vs. Laplace fit of the HMM input within states (kurtosis, ΔAIC) |
 
 ## Tests
 
