@@ -1,19 +1,4 @@
 """Hidden Markov model with Laplace emissions, built on ``hmmlearn.base.BaseHMM``.
-
-hmmlearn has no Laplace emission, so this class supplies the emission-specific
-pieces (log-likelihood, initialisation, M-step) in the same way hmmlearn
-implements its own non-Gaussian models.
-
-M-step (per state k, feature f, posterior weights w_t):
-    location  lambda_k = weighted median of x_t
-    scale     beta_k   = max((c + sum_t w_t |x_t - lambda_k|) / sum_t w_t, min_scale)
-with an additive prior ``c = scale_prior`` (the Laplace counterpart of
-hmmlearn's ``covars_prior`` for Gaussian emissions) and an optional hard floor
-``min_scale``.
-
-The weighted median has no running-sum form, so the (observation, posterior)
-pairs of all sequences are kept during the E-step and the update is computed
-once on the concatenated data.
 """
 import numpy as np
 from hmmlearn.base import BaseHMM
