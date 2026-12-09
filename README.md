@@ -118,6 +118,16 @@ With these 100 samples, the Laplace 4-state model has the lowest BIC in both sca
 The example is meant to show how the tool is used; results based on 10 samples per
 cell type are not comparable to those of the full data set (965 samples).
 
+## Data
+
+Sample metadata: IHEC EpiATLAS metadata harmonization, release v1.2
+(https://github.com/IHEC/epiATLAS-metadata-harmonization/releases/tag/v1.2),
+file `IHEC_metadata_harmonization.v1.2.csv`. Sample ID = `epirr_id_without_version`,
+cell type = `harmonized_sample_ontology_intermediate`.
+
+`Data/sample_metadata.csv` lists the 965 samples used in the paper with their cell type
+(`sample_id`, `celltype`); the scripts read this file (`--metadata`).
+
 ## Output
 
 ```
