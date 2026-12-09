@@ -6,7 +6,7 @@ ordered positions), fits **one HMM per gene jointly on all samples**, and decode
 each sample separately, so every sample gets its own regions in states that mean
 the same thing across samples.
 
-In the accompanying paper, the attributions are Integrated Gradients scores of
+The attributions are Integrated Gradients scores of
 gene-specific CNNs that predict expression from binned H3K27ac signal
 (10,000 bins of 100 bp around each gene).
 
