@@ -13,7 +13,7 @@ gene-specific CNNs that predict expression from binned H3K27ac signal
 ## Installation
 
 ```bash
-git clone https://github.com/Shamimashrafiyan91/FeatureSeg.git
+git clone https://github.com/SchulzLab/FeatureSeg.git
 cd FeatureSeg
 pip install .
 ```
@@ -78,6 +78,45 @@ Model selection across genes (share of genes per best model, by BIC and AIC):
 ```bash
 featureseg summarize --results results
 ```
+
+## Example data
+
+`example_data/` contains a real example: the Integrated Gradients matrix of one gene
+(ENSG00000170846, chr4) for 100 IHEC samples (10 from each of the 10 cell types with the
+most samples), the binned H3K27ac signal of the same samples, and their cell types.
+
+| File | Content |
+|---|---|
+| `ENSG00000170846_full_explainability_R.csv.gz` | IG matrix, 100 samples × 10,000 bins |
+| `ENSG00000170846_w1MB_100bs_BinnedActivity.txt.gz` | H3K27ac, same samples and bins (+ expression columns) |
+| `example_metadata.csv` | `sample_id`, `celltype` |
+| `genes.txt` | the gene ID |
+
+Fit all 12 models (about 30 minutes on one CPU core):
+
+```bash
+featureseg fit --input-dir example_data --gene-list example_data/genes.txt \
+    --pattern "{gene}_full_explainability_R.csv.gz" --out example_results
+```
+
+Consensus regions of the colon samples with the Laplace 4-state model (per-sample z-score):
+
+```bash
+grep ",colon" example_data/example_metadata.csv | cut -d, -f1 > colon_samples.txt
+featureseg consensus --input example_data/ENSG00000170846_full_explainability_R.csv.gz \
+    --model-dir example_results/ENSG00000170846/laplace_zscore_4state \
+    --samples colon_samples.txt --out ENSG00000170846_colon_regions.bed
+```
+
+Compare the models:
+
+```bash
+featureseg summarize --results example_results
+```
+
+With these 100 samples, the Laplace 4-state model has the lowest BIC in both scalings.
+The example is meant to show how the tool is used; results based on 10 samples per
+cell type are not comparable to those of the full data set (965 samples).
 
 ## Output
 
