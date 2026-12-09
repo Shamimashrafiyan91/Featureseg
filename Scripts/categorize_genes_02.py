@@ -1,13 +1,8 @@
 #!/usr/bin/env python3
 """Categorise genes by the test-set Pearson correlation of their selected CNN.
-
-For each gene, the run with the lowest validation loss (the selected model) is
-taken from <cnn-out>/runs/<gene>_runs.csv (or <gene>_Random_results.csv, the
-older file format with columns gene_name, arch, final_val_loss) and the gene is labelled
     high          r >= 0.7
     intermediate  0.4 < r < 0.7
     low           r <= 0.4
-
 Output (in --out):
   gene_categories.csv        gene, category, test_correlation, test_mse, val_loss, architecture, seed
   genes_high_intermediate.txt  input gene list for the HMM step
