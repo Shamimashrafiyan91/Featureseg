@@ -9,7 +9,7 @@ Output (in --out):
   cnn_summary.txt            number of genes, median/mean r and MSE, % per category
 
 Example:
-  python 02_categorize_genes.py --cnn-out cnn_results --out cnn_results
+  python categorize_genes_02.py --cnn-out cnn_results --out cnn_results
 """
 import argparse
 from pathlib import Path
