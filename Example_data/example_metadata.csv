@@ -1,0 +1,101 @@
+sample_id,celltype
+IHECRE00002322,T cell
+IHECRE00002297,T cell
+IHECRE00002455,T cell
+IHECRE00002319,T cell
+IHECRE00002733,T cell
+IHECRE00002185,T cell
+IHECRE00002258,T cell
+IHECRE00002514,T cell
+IHECRE00002300,T cell
+IHECRE00002513,T cell
+IHECRE00003682,brain
+IHECRE00003680,brain
+IHECRE00003675,brain
+IHECRE00003679,brain
+IHECRE00002067,brain
+IHECRE00000221,brain
+IHECRE00002086,brain
+IHECRE00000243,brain
+IHECRE00001973,brain
+IHECRE00000238,brain
+IHECRE00001008,colon
+IHECRE00001021,colon
+IHECRE00001017,colon
+IHECRE00001018,colon
+IHECRE00001234,colon
+IHECRE00004650,colon
+IHECRE00001022,colon
+IHECRE00001009,colon
+IHECRE00001020,colon
+IHECRE00001232,colon
+IHECRE00003694,endoderm-derived structure
+IHECRE00001035,endoderm-derived structure
+IHECRE00003684,endoderm-derived structure
+IHECRE00003696,endoderm-derived structure
+IHECRE00000230,endoderm-derived structure
+IHECRE00000222,endoderm-derived structure
+IHECRE00004649,endoderm-derived structure
+IHECRE00004703,endoderm-derived structure
+IHECRE00004631,endoderm-derived structure
+IHECRE00000235,endoderm-derived structure
+IHECRE00000247,lymphocyte of B lineage
+IHECRE00001549,lymphocyte of B lineage
+IHECRE00000246,lymphocyte of B lineage
+IHECRE00000341,lymphocyte of B lineage
+IHECRE00003688,lymphocyte of B lineage
+IHECRE00000347,lymphocyte of B lineage
+IHECRE00000226,lymphocyte of B lineage
+IHECRE00000229,lymphocyte of B lineage
+IHECRE00000239,lymphocyte of B lineage
+IHECRE00003692,lymphocyte of B lineage
+IHECRE00001907,macrophage
+IHECRE00000195,macrophage
+IHECRE00001904,macrophage
+IHECRE00000043,macrophage
+IHECRE00003806,macrophage
+IHECRE00000121,macrophage
+IHECRE00001936,macrophage
+IHECRE00000084,macrophage
+IHECRE00000019,macrophage
+IHECRE00000016,macrophage
+IHECRE00003843,mesoderm-derived structure
+IHECRE00004671,mesoderm-derived structure
+IHECRE00000957,mesoderm-derived structure
+IHECRE00004886,mesoderm-derived structure
+IHECRE00000972,mesoderm-derived structure
+IHECRE00000938,mesoderm-derived structure
+IHECRE00003835,mesoderm-derived structure
+IHECRE00003846,mesoderm-derived structure
+IHECRE00003829,mesoderm-derived structure
+IHECRE00004647,mesoderm-derived structure
+IHECRE00002228,monocyte
+IHECRE00002656,monocyte
+IHECRE00002632,monocyte
+IHECRE00002644,monocyte
+IHECRE00002370,monocyte
+IHECRE00002592,monocyte
+IHECRE00002321,monocyte
+IHECRE00002699,monocyte
+IHECRE00003848,monocyte
+IHECRE00002166,monocyte
+IHECRE00000296,myeloid cell
+IHECRE00001516,myeloid cell
+IHECRE00001246,myeloid cell
+IHECRE00000026,myeloid cell
+IHECRE00000031,myeloid cell
+IHECRE00000011,myeloid cell
+IHECRE00000181,myeloid cell
+IHECRE00000343,myeloid cell
+IHECRE00000051,myeloid cell
+IHECRE00000252,myeloid cell
+IHECRE00000251,neutrophil
+IHECRE00002662,neutrophil
+IHECRE00002291,neutrophil
+IHECRE00002404,neutrophil
+IHECRE00002235,neutrophil
+IHECRE00002578,neutrophil
+IHECRE00002347,neutrophil
+IHECRE00002373,neutrophil
+IHECRE00002612,neutrophil
+IHECRE00002289,neutrophil
